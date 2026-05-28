@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiftWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark">LW</div>
+          <div>
+            <p class="eyebrow">Beginner gym coach</p>
+            <h1>LiftWise</h1>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="today" aria-label="Today workout">
+            <span data-icon="calendar"></span>
+            <span>Today</span>
+          </button>
+          <button class="nav-item" data-view="library" aria-label="Exercise library">
+            <span data-icon="book"></span>
+            <span>Library</span>
+          </button>
+          <button class="nav-item" data-view="coach" aria-label="Form coach">
+            <span data-icon="camera"></span>
+            <span>Form Check</span>
+          </button>
+        </nav>
+        <div class="coach-note">
+          <p class="eyebrow">Confidence goal</p>
+          <strong>No more guessing from random clips.</strong>
+          <p>Every lift has setup cues, common mistakes, and a simple way to check your recording.</p>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Welcome, Gerald</p>
+            <h2 id="viewTitle">Today's Workout</h2>
+          </div>
+          <button class="primary-action" id="openCoach">
+            <span data-icon="video"></span>
+            Record form
+          </button>
+        </header>
+
+        <section class="view active" id="today">
+          <div class="workout-grid">
+            <article class="focus-panel">
+              <div class="focus-copy">
+                <p class="eyebrow">Beginner friendly</p>
+                <h3>Upper body foundations</h3>
+                <p>Follow your plan one movement at a time. Tap an exercise to see the exact setup, safe range, and what good form should feel like.</p>
+              </div>
+              <div class="training-visual" aria-label="Illustration of a person training">
+                <div class="bar"></div>
+                <div class="plate left"></div>
+                <div class="plate right"></div>
+                <div class="person">
+                  <span class="head"></span>
+                  <span class="torso"></span>
+                  <span class="arm left-arm"></span>
+                  <span class="arm right-arm"></span>
+                  <span class="leg left-leg"></span>
+                  <span class="leg right-leg"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="session-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Session steps</p>
+                  <h3>Workout plan</h3>
+                </div>
+                <span class="pill">4 moves</span>
+              </div>
+              <div class="exercise-list" id="todayList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="library">
+          <div class="library-layout">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Clear demos</p>
+                <h3>Exercise Library</h3>
+              </div>
+              <div class="search-wrap">
+                <span data-icon="search"></span>
+                <input id="searchInput" type="search" placeholder="Search exercise" />
+              </div>
+            </div>
+            <div class="exercise-cards" id="libraryList"></div>
+          </div>
+        </section>
+
+        <section class="view" id="coach">
+          <div class="coach-layout">
+            <article class="camera-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Form Check</p>
+                  <h3>Record a set</h3>
+                </div>
+                <select id="exerciseSelect" aria-label="Choose exercise"></select>
+              </div>
+              <div class="camera-stage">
+                <video id="preview" playsinline muted></video>
+                <div class="camera-empty" id="cameraEmpty">
+                  <span data-icon="camera-large"></span>
+                  <p>Start camera, record 1 set, then run a form check.</p>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="secondary-action" id="startCamera">
+                  <span data-icon="camera"></span>
+                  Start camera
+                </button>
+                <button class="primary-action" id="recordBtn" disabled>
+                  <span data-icon="record"></span>
+                  Record
+                </button>
+                <button class="secondary-action" id="analyzeBtn" disabled>
+                  <span data-icon="spark"></span>
+                  Check form
+                </button>
+              </div>
+            </article>
+
+            <article class="feedback-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Coach feedback</p>
+                  <h3 id="scoreLabel">Ready when you are</h3>
+                </div>
+                <span class="score" id="scoreValue">--</span>
+              </div>
+              <div class="feedback-body" id="feedbackBody">
+                <p>For this prototype, the app gives a guided checklist after recording. In a production version, this is where pose tracking would compare your joints and movement path against safe technique rules.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
